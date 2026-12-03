@@ -247,7 +247,9 @@ export const projects = [
     stack: ['React', 'Node.js', 'Express', 'MongoDB', 'AWS S3'],
     visual: 'system',
     shot: { dark: '/shots/kanbas-dark.webp', light: '/shots/kanbas-light.webp' },
-    github: '',
+    // The client. The Express and MongoDB half lives in its own repository,
+    // kanbas-node-server-app, which this one is pointed at.
+    github: 'https://github.com/Samarthvg/kanbas-react-web-app',
     demo: '',
   },
   {
