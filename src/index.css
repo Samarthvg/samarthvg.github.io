@@ -9,13 +9,18 @@
    The pre-paint script in index.html sets that attribute and nothing
    else, so no colour value is duplicated in JS.
 
-   Dusty purple over charcoal, with gold as the second pigment.
-   Charcoal does double duty: the ground on the dark side, the ink on
-   the light one, which is what keeps the two reading as one page
-   rather than two. The purple is held well down in saturation so it
-   sits as a pigment rather than a highlight, and the gold stays a
-   hint — it surfaces only in the petals, the motes off the staff and
-   the drawn project artwork.
+   Sage green over a green-black, with antique gold as the second
+   pigment. The ground is tinted rather than neutral: at this
+   saturation it is barely nameable as green, but it stops the page
+   reading as slate and lets the gold be warm against something
+   instead of against grey. That ground does double duty, as the
+   surface on the dark side and the ink on the light one, which is
+   what keeps the two reading as one page rather than two.
+
+   The sage is held well down in saturation so it sits as a pigment
+   rather than a highlight, and the gold stays a hint — it surfaces
+   only in the motes off the staff, the spell circles and the drawn
+   project artwork.
 
    Line colours derive from the ink, so the hairlines follow the theme
    without a second set of values.
@@ -41,14 +46,14 @@
 @layer base {
   :root,
   [data-theme='dark'] {
-    --c-ink: 26 25 29;
-    --c-panel: 33 32 37;
-    --c-raised: 42 40 47;
-    --c-bone: 219 216 222;
-    --c-muted: 157 155 159;
-    --c-faint: 146 144 148;
-    --c-accent: 168 152 190;
-    --c-accent2: 202 176 122;
+    --c-ink: 23 28 27;
+    --c-panel: 30 36 34;
+    --c-raised: 39 46 44;
+    --c-bone: 214 221 215;
+    --c-muted: 150 163 155;
+    --c-faint: 138 151 143;
+    --c-accent: 143 188 166;
+    --c-accent2: 198 176 128;
     --c-rod: 208 180 128;
     --c-gem: 211 85 75;
     --c-line: rgb(var(--c-bone) / 0.13);
@@ -57,14 +62,14 @@
   }
 
   [data-theme='light'] {
-    --c-ink: 232 229 225;
-    --c-panel: 224 221 216;
-    --c-raised: 215 212 206;
-    --c-bone: 47 45 51;
-    --c-muted: 83 80 89;
-    --c-faint: 93 90 100;
-    --c-accent: 102 82 128;
-    --c-accent2: 141 105 37;
+    --c-ink: 232 229 218;
+    --c-panel: 224 221 209;
+    --c-raised: 214 211 199;
+    --c-bone: 38 48 43;
+    --c-muted: 74 88 81;
+    --c-faint: 86 100 92;
+    --c-accent: 47 105 82;
+    --c-accent2: 134 102 38;
     --c-rod: 84 64 24;
     --c-gem: 142 40 38;
     --c-line: rgb(var(--c-bone) / 0.15);

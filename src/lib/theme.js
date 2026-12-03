@@ -1,9 +1,15 @@
 import { useCallback, useEffect, useState } from 'react'
 
-// Only the browser-chrome colour lives here; every pigment is in
-// src/index.css under [data-theme]. Changing a colour means touching one
-// file, and there is no second copy to fall behind.
-const CHROME = { dark: '#1A191D', light: '#E8E5E1' }
+// The browser-chrome colour is read back off the document rather than
+// written down here. It used to be a pair of hex literals copied from the
+// two inks, with a comment claiming there was no second copy to fall
+// behind — and it had: a palette change left the address bar on the old
+// charcoal. Asking for the computed --c-ink cannot drift, because it is
+// the same value the page is painted with.
+const chrome = () => {
+  const ink = getComputedStyle(document.documentElement).getPropertyValue('--c-ink').trim()
+  return ink ? `rgb(${ink})` : null
+}
 
 /**
  * Read-only view of the current theme, for components that need to render
@@ -31,7 +37,10 @@ export function useTheme() {
     const root = document.documentElement
     root.dataset.theme = theme
     root.style.colorScheme = theme
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', CHROME[theme])
+    // after the attribute above, so the custom property has already resolved
+    // to the incoming theme's ink
+    const ink = chrome()
+    if (ink) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', ink)
     try {
       localStorage.setItem('theme', theme)
     } catch {
