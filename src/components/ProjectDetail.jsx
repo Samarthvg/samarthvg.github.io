@@ -74,11 +74,15 @@ export default function ProjectDetail({ project: p, onClose }) {
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-          {/* 2:1 to match the artwork and the screenshots, rather than a fixed
-              height. At a fixed 260px this slot ran past 4:1 on a wide overlay,
-              and cover then showed only the middle half of the frame: on a
-              stacked figure that is the seam between the two plots, blown up.
-              contain keeps the whole frame when the cap bites. */}
+          {/* A full-width band of a fixed height, with the picture contained
+              and centred inside it.
+
+              This used to be aspect-[2/1] under a max-height. Once the cap
+              bit, the ratio sized the box from the capped height instead of
+              the panel, so the slot came out 756 wide inside a 1080 panel and
+              sat against the left edge with the remainder as dead space. A
+              fixed height is safe here because contain letterboxes rather
+              than crops, so a shot of any ratio still arrives whole. */}
           {/* No veil in here. The wash on the grid is there to stop eight
               interfaces shouting over each other while you scan; once one is
               open, the screenshot is the thing you came to look at. */}
@@ -89,7 +93,7 @@ export default function ProjectDetail({ project: p, onClose }) {
             veil={false}
             priority
             sizes="(min-width: 640px) 760px, 92vw"
-            className="aspect-[2/1] max-h-[min(42vh,400px)]"
+            className="h-[min(42vh,400px)] w-full"
           />
 
           <motion.div

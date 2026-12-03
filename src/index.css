@@ -229,23 +229,21 @@
   }
 }
 
-/* Stepped rather than linear, and no will-change, for the same picture at
-   half the frame cost.
+/* Linear, and no will-change.
 
-   A turn takes four minutes, so these move about a degree and a half a
-   second — and the fine collar repeats every five degrees, so there is no
-   speed at which the motion is legible as motion. Linear still asked the
-   compositor for a new angle 120 times a second, and an SVG cannot be
-   rotated as a cached texture: every one of those frames re-rasterised the
-   geometry. In steps of half a degree it repaints three times a second
-   instead, which looks identical and leaves the budget to scrolling.
+   Stepping this was a mistake. Half a degree at a time, three times a
+   second, is small enough to measure as cheap and large enough to see: the
+   rings stop drifting and start ticking, which turns an ambient background
+   into a clock face. The arithmetic said it was imperceptible and it was
+   not, so it goes back to a continuous turn.
 
-   will-change is dropped with it. On an SVG child it never bought a real
-   compositor layer, only the expensive path that comes with asking for one;
-   measured on its own it cost more than the rotation it was meant to help. */
+   will-change stays off, which is the half of that change worth keeping. On
+   an SVG child it never bought a real compositor layer, only the expensive
+   path that comes with asking for one; measured on its own it cost more
+   than the rotation it was meant to help. */
 .sg-turn {
   transform-origin: 100px 100px;
-  animation: sg-spin var(--spin-dur) steps(720) infinite;
+  animation: sg-spin var(--spin-dur) linear infinite;
 }
 .sg-turn--back {
   animation-direction: reverse;
