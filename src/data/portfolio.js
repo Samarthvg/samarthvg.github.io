@@ -139,8 +139,11 @@ export const projects = [
     stack: ['React', 'TypeScript', 'Hono', 'Cloudflare D1', 'R2'],
     visual: 'market',
     shot: { dark: '/shots/farmhouse-dark.webp', light: '/shots/farmhouse-light.webp' },
-    github: 'https://github.com/Samarthvg/FarmHouse',
-    demo: 'https://farmhouse.samarthg.workers.dev',
+    // No links: it is a private project. The deployment holds a real
+    // household's books, and the repository is private, so the source link
+    // was a 404 for everyone who was not signed in as the owner.
+    github: '',
+    demo: '',
   },
   {
     id: 'ai-thelete',
@@ -159,7 +162,7 @@ export const projects = [
     ],
     stack: ['FastAPI', 'LangChain', 'LangGraph', 'Pinecone', 'Docker', 'GCP'],
     visual: 'chat',
-    github: '',
+    github: 'https://github.com/Samarthvg/AIthlete',
     demo: '',
   },
   {
