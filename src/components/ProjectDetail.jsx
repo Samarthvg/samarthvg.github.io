@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { motion } from 'framer-motion'
-import { ArrowUpRight, ExternalLink, Github, X } from 'lucide-react'
+import { ArrowUpRight, ExternalLink, FileText, Github, X } from 'lucide-react'
 import { useKey, useScrollLock } from '../lib/hooks'
 import { EASE, LinkChip } from './ui'
 import ProjectVisual from './ProjectVisual'
@@ -147,7 +147,8 @@ export default function ProjectDetail({ project: p, onClose }) {
                 <div className="mt-8 flex flex-wrap gap-2">
                   {p.github && <LinkChip href={p.github} icon={Github} label="Source" />}
                   {p.demo && <LinkChip href={p.demo} icon={ExternalLink} label="Live demo" />}
-                  {!p.github && !p.demo && (
+                  {p.paper && <LinkChip href={p.paper} icon={FileText} label="Paper" />}
+                  {!p.github && !p.demo && !p.paper && (
                     <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
                       Links coming soon
                     </span>

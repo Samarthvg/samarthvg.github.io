@@ -1,6 +1,6 @@
 ﻿import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ExternalLink, Github } from 'lucide-react'
+import { ExternalLink, FileText, Github } from 'lucide-react'
 import { projects } from '../data/portfolio'
 import { LinkChip, Reveal, SectionHead, StackList } from './ui'
 import ProjectVisual from './ProjectVisual'
@@ -146,6 +146,7 @@ function ProjectCard({ project: p, onSelect }) {
         <div className="relative z-10 flex min-h-[38px] flex-wrap items-center gap-2">
           {p.github && <LinkChip href={p.github} icon={Github} label="Code" />}
           {p.demo && <LinkChip href={p.demo} icon={ExternalLink} label="Demo" />}
+          {p.paper && <LinkChip href={p.paper} icon={FileText} label="Paper" />}
           <span className="ml-auto h-px flex-1 bg-line" aria-hidden="true" />
           <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-faint transition-colors duration-300 group-hover:text-accent">
             Details →

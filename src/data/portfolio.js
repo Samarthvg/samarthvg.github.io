@@ -185,6 +185,7 @@ export const projects = [
     shot: { dark: '/shots/cmapss-dark.webp', light: '/shots/cmapss-light.webp' },
     github: '',
     demo: '',
+    paper: 'https://arxiv.org/abs/2604.27234',
   },
   {
     id: 'vision',
@@ -228,6 +229,7 @@ export const projects = [
     shot: { dark: '/shots/music-dark.webp', light: '/shots/music-light.webp' },
     github: '',
     demo: '',
+    paper: 'https://arxiv.org/abs/2412.06703',
   },
   {
     id: 'kanbas',
@@ -273,6 +275,9 @@ export const projects = [
     // second skin to show; the veil in .shot-veil is what carries it onto the
     // light page.
     shot: '/shots/market-dark.webp',
+    // CS5010InvestSimulation, held back: the repository is private, and it
+    // has an Alpha Vantage key hardcoded in AlphaVantageReader across eight
+    // commits, so it cannot simply be flipped public.
     github: '',
     demo: '',
   },
