@@ -35,6 +35,12 @@
     />
   </head>
   <body>
+    <!-- Sits in the markup rather than being rendered, so it is on screen at
+         first paint instead of waiting for the bundle that it exists to
+         cover. Removed in main.jsx once the app has mounted and the fonts
+         have resolved. aria-hidden because the page's real content is in the
+         DOM underneath and a screen reader should simply read it. -->
+    <div id="boot" aria-hidden="true"><span id="boot-bar"></span></div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
