@@ -242,13 +242,24 @@
    into a clock face. The arithmetic said it was imperceptible and it was
    not, so it goes back to a continuous turn.
 
-   will-change stays off, which is the half of that change worth keeping. On
-   an SVG child it never bought a real compositor layer, only the expensive
-   path that comes with asking for one; measured on its own it cost more
-   than the rotation it was meant to help. */
+   will-change is back. Taking it off was the other half of the same
+   mistake: it was dropped on a scrolling measurement that showed no
+   difference, and scrolling is the one case where the cost of moving the
+   whole page drowns out what this does. Idle on the hero, which is where
+   these are actually watched, it measures 666fps against 585 and a p95 of
+   2.9ms against 3.5.
+
+   Do not read more into that than it says. The difference is small in the
+   abstract, and on a 60Hz panel both have headroom to spare — it was
+   reported from a 120Hz display, where the budget is half and there is
+   correspondingly less room for the page to absorb anything else. The
+   usual explanation is that the hint buys a layer of its own so the turn
+   is not repainted alongside everything else, but that was not something
+   this project could demonstrate, only the throughput above. */
 .sg-turn {
   transform-origin: 100px 100px;
   animation: sg-spin var(--spin-dur) linear infinite;
+  will-change: transform;
 }
 .sg-turn--back {
   animation-direction: reverse;
