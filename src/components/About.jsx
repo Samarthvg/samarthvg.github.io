@@ -9,7 +9,7 @@ export default function About() {
       <LaputaBackdrop />
 
       <div className="relative shell">
-        <SectionHead index="01" title="About" note="Who / What / Where" />
+        <SectionHead index="01" title="About" />
 
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="mt-10 lg:col-span-7">

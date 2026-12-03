@@ -18,7 +18,7 @@ export default function Skills() {
   return (
     <section id="skills" className="relative py-24 sm:py-32 lg:py-40">
       <div className="shell">
-        <SectionHead index="04" title="Skills" note="Hover a cluster" />
+        <SectionHead index="04" title="Skills" />
 
         <div onMouseLeave={() => setActive(null)}>
           <Reveal className="flex flex-wrap items-baseline gap-x-7 gap-y-3 border-b border-line pb-6">
