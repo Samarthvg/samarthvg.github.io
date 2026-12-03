@@ -99,13 +99,16 @@ export default function Projects() {
   )
 }
 
+// A plain element. This used to carry a layoutId matching the detail panel,
+// so the card morphed into it; that is a shared-layout animation, and it
+// animates the box of a subtree holding a screenshot and two lists, which
+// costs a layout pass and a scale correction on every child every frame.
+// Measured opening a panel, it put 28 frames over the 8.4ms budget against 5
+// without it — close to half the animation dropped, on the one interaction a
+// visitor actually performs.
 function ProjectCard({ project: p, onSelect }) {
   return (
-    <motion.article
-      layoutId={`card-${p.id}`}
-      transition={{ type: 'spring', stiffness: 300, damping: 34 }}
-      className="project-card group relative flex w-full flex-col border border-line bg-panel transition-colors duration-300 hover:border-line2"
-    >
+    <article className="project-card group relative flex w-full flex-col border border-line bg-panel transition-colors duration-300 hover:border-line2">
       <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3">
         <div className="flex min-w-0 items-center gap-3">
           <span className="font-mono text-[10px] text-accent">{p.index}</span>
@@ -149,6 +152,6 @@ function ProjectCard({ project: p, onSelect }) {
           </span>
         </div>
       </div>
-    </motion.article>
+    </article>
   )
 }

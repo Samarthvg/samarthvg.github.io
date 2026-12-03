@@ -47,14 +47,20 @@ export default function ProjectDetail({ project: p, onClose }) {
       />
 
       <motion.div
-        layoutId={`card-${p.id}`}
         ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-label={`${p.name} details`}
         tabIndex={-1}
         onKeyDown={onKeyDown}
-        transition={{ type: 'spring', stiffness: 300, damping: 34 }}
+        // Opacity and scale only, so the whole entrance is a compositor
+        // transform. The panel used to share a layoutId with the card and
+        // morph out of it, which animates the element's box and makes the
+        // browser lay out the screenshot and both lists on every frame.
+        initial={{ opacity: 0, scale: 0.985 }}
+        animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0, scale: 0.985 }}
+        transition={{ duration: 0.26, ease: EASE }}
         className="relative flex h-full w-full max-w-[1080px] flex-col overflow-hidden border border-line2 bg-panel outline-none sm:h-auto sm:max-h-[88vh]"
       >
         <div className="flex shrink-0 items-center justify-between border-b border-line px-5 py-3 sm:px-8">
@@ -81,6 +87,7 @@ export default function ProjectDetail({ project: p, onClose }) {
             shot={p.shot}
             fit="contain"
             veil={false}
+            priority
             sizes="(min-width: 640px) 760px, 92vw"
             className="aspect-[2/1] max-h-[min(42vh,400px)]"
           />
@@ -88,7 +95,7 @@ export default function ProjectDetail({ project: p, onClose }) {
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: EASE, delay: 0.16 }}
+            transition={{ duration: 0.34, ease: EASE, delay: 0.05 }}
             className="px-5 pb-10 pt-8 sm:px-8 sm:pb-12"
           >
             <h2 className="display text-[clamp(2rem,6vw,4rem)] text-bone">{p.name}</h2>
@@ -107,7 +114,7 @@ export default function ProjectDetail({ project: p, onClose }) {
                       key={h}
                       initial={{ opacity: 0, x: -10 }}
                       animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.5, ease: EASE, delay: 0.24 + i * 0.06 }}
+                      transition={{ duration: 0.34, ease: EASE, delay: 0.1 + i * 0.04 }}
                       className="flex items-start gap-3 border-b border-line py-3.5 text-sm leading-relaxed text-bone/85"
                     >
                       <ArrowUpRight size={14} strokeWidth={1.8} className="mt-0.5 shrink-0 text-accent/70" />
@@ -125,7 +132,7 @@ export default function ProjectDetail({ project: p, onClose }) {
                       key={t}
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
-                      transition={{ delay: 0.3 + i * 0.05 }}
+                      transition={{ delay: 0.14 + i * 0.03 }}
                       className="border-b border-line py-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-bone/80"
                     >
                       {t}

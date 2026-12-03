@@ -419,6 +419,7 @@ export default function ProjectVisual({
   shot,
   fit = 'cover',
   veil = true,
+  priority = false,
   sizes = '(min-width: 1024px) 380px, (min-width: 640px) 45vw, 92vw',
   className = '',
 }) {
@@ -437,7 +438,11 @@ export default function ProjectVisual({
           srcSet={srcSet || undefined}
           sizes={srcSet ? sizes : undefined}
           alt=""
-          loading="lazy"
+          // The detail panel asks for a wider tier than its card was showing,
+          // so opening one starts a fresh fetch for an image that is already
+          // on screen. Lazy is right for the grid and wrong for that.
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
           decoding="async"
           className={`shot h-full w-full ${veil ? '' : 'shot-bare'} ${
             fit === 'contain' ? 'object-contain' : 'object-cover object-top'
