@@ -76,16 +76,19 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* No scroll-behavior here on purpose. Set globally it does not touch the
+     wheel, only every other way of moving the page — arrow keys, PageDown,
+     Home, End, dragging the scrollbar, tabbing to a link — and turns each of
+     them into an animation you have to sit through before the page answers.
+     That reads as a slow site rather than a smooth one. The two scrolls that
+     should glide, the nav links and back-to-top, ask for it at the call site
+     and honour reduced motion there. */
   html {
-    scroll-behavior: smooth;
     overflow-x: clip;
     background: rgb(var(--c-ink));
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
     *,
     *::before,
     *::after {
