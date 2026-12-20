@@ -41,7 +41,7 @@ export default function Hero() {
 
             <motion.h1
               {...rise(0.12)}
-              className="display text-[clamp(2.7rem,10vw,6.2rem)] text-bone"
+              className="display display-grad text-[clamp(2.7rem,10vw,6.2rem)]"
             >
               {profile.first}
               <br />

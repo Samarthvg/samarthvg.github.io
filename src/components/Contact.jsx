@@ -78,7 +78,7 @@ export default function Contact() {
         <SectionHead index="05" title="Contact" note={profile.status} />
 
         <Reveal>
-          <h2 className="display text-[clamp(2.6rem,11vw,8rem)] text-bone">
+          <h2 className="display display-grad text-[clamp(2.6rem,11vw,8rem)]">
             Let&apos;s Talk<span className="text-accent">.</span>
           </h2>
         </Reveal>
