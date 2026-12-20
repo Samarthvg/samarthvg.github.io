@@ -119,18 +119,19 @@
    The pre-paint script in index.html sets that attribute and nothing
    else, so no colour value is duplicated in JS.
 
-   Sage green over a green-black, with antique gold as the second
-   pigment. The ground is tinted rather than neutral: at this
-   saturation it is barely nameable as green, but it stops the page
-   reading as slate and lets the gold be warm against something
-   instead of against grey. That ground does double duty, as the
-   surface on the dark side and the ink on the light one, which is
-   what keeps the two reading as one page rather than two.
+   Gold over a near-black, with a dark bronze as the second pigment.
+   The ground is warm rather than neutral, but only just: at this
+   saturation it is barely nameable as brown, which is the point. A
+   ground brown enough to read as brown turns the whole page to
+   chocolate and leaves the gold with nothing to be bright against.
+   Held down here it stops the page reading as slate while letting
+   the accent carry all of the colour. That ground does double duty,
+   as the surface on the dark side and the ink on the light one,
+   which is what keeps the two reading as one page rather than two.
 
-   The sage is held well down in saturation so it sits as a pigment
-   rather than a highlight, and the gold stays a hint — it surfaces
-   only in the motes off the staff, the spell circles and the drawn
-   project artwork.
+   The gold is the one saturated value in the palette, and it stays
+   scarce — the motes off the staff, the spell circles, the drawn
+   project artwork, and the few words that need to be found.
 
    Line colours derive from the ink, so the hairlines follow the theme
    without a second set of values.
@@ -156,24 +157,35 @@
 @layer base {
   :root,
   [data-theme='dark'] {
-    --c-ink: 23 28 27;
-    --c-panel: 30 36 34;
-    --c-raised: 39 46 44;
-    --c-bone: 214 221 215;
-    --c-muted: 150 163 155;
-    --c-faint: 138 151 143;
-    --c-accent: 143 188 166;
-    --c-accent2: 198 176 128;
-    --c-rod: 208 180 128;
-    --c-gem: 211 85 75;
+    --c-ink: 13 11 9;
+    --c-panel: 20 17 14;
+    --c-raised: 29 25 20;
+    --c-bone: 234 227 214;
+    --c-muted: 166 155 139;
+    --c-faint: 140 130 116;
+    --c-accent: 214 176 104;
+    --c-accent2: 158 124 80;
+    --c-rod: 222 184 110;
+    --c-gem: 184 82 58;
     --c-line: rgb(var(--c-bone) / 0.13);
     --c-line2: rgb(var(--c-bone) / 0.26);
-    --c-grain: 0.03;
+    --c-grain: 0.034;
+
+    /* Screenshot grade. The ground is warm, so the sepia that pulls eight
+       unrelated interfaces toward one hue is pulling them the way the page
+       already leans. It has to go a long way: one of the eight is a
+       magenta spectrogram, and nothing short of this folds it in. The
+       saturation that buys it back is on the hover state, which runs the
+       grade almost to true — quiet while you scan, honest when you look. */
+    --shot-sepia: 0.45;
+    --shot-sat: 0.48;
+    --shot-sepia-lift: 0.08;
+    --shot-sat-lift: 1.04;
 
     /* Glass. A pane is a tint, how far it lets the page through, and the
        lit edge where it catches light. On a dark ground the tint is the
        panel itself and the edge is a pale hairline along the top. */
-    --glass-tint: 36 43 41;
+    --glass-tint: 28 24 19;
     --glass-a: 0.44;
     --glass-a-flat: 0.58;
     --glass-edge: 0.15;
@@ -184,24 +196,32 @@
   }
 
   [data-theme='light'] {
-    --c-ink: 232 229 218;
-    --c-panel: 224 221 209;
-    --c-raised: 214 211 199;
-    --c-bone: 38 48 43;
-    --c-muted: 74 88 81;
-    --c-faint: 86 100 92;
-    --c-accent: 47 105 82;
-    --c-accent2: 134 102 38;
-    --c-rod: 84 64 24;
-    --c-gem: 142 40 38;
+    --c-ink: 237 233 225;
+    --c-panel: 228 223 214;
+    --c-raised: 217 212 202;
+    --c-bone: 28 24 20;
+    --c-muted: 82 72 60;
+    --c-faint: 98 88 75;
+    --c-accent: 126 90 26;
+    --c-accent2: 112 76 44;
+    --c-rod: 102 74 24;
+    --c-gem: 146 48 34;
     --c-line: rgb(var(--c-bone) / 0.15);
     --c-line2: rgb(var(--c-bone) / 0.3);
-    --c-grain: 0.022;
+    --c-grain: 0.024;
+
+    /* Paper is the brighter ground, so a screenshot has to be lifted into
+       it rather than held down. Less sepia than the dark theme: the veil is
+       already carrying warmth up from the page. */
+    --shot-sepia: 0.4;
+    --shot-sat: 0.52;
+    --shot-sepia-lift: 0.05;
+    --shot-sat-lift: 1.06;
 
     /* On paper the panel sits darker than the page, so reusing it would
        make every pane a grey patch. Glass on a light ground has to go the
        other way and lift toward white, the way the staff's halo does. */
-    --glass-tint: 255 253 246;
+    --glass-tint: 255 251 243;
     --glass-a: 0.46;
     --glass-a-flat: 0.56;
     --glass-edge: 0.2;
@@ -369,7 +389,7 @@
      looks like a surface facing a light source.
 
      saturate() with the blur because blurring alone washes out what is
-     behind; pulling the colour back up keeps the sage in the page from
+     behind; pulling the colour back up keeps the warmth in the page from
      turning to grey mush under every pane.
 
      .glass-flat is the same pane without the blur, for anything that sits
@@ -407,6 +427,38 @@
   @supports not (backdrop-filter: blur(1px)) {
     .glass {
       background: rgb(var(--glass-tint) / 0.94);
+    }
+  }
+
+  /* ── gradient display type ───────────────────────
+     For the two headings that carry the page: the name and the
+     invitation. The ramp runs from the ink colour into the accent, so
+     every point on it lies between two values already measured against
+     this ground — the gold end at 9.2:1 and the bone end at 14.8:1.
+     A gradient on type is usually a way to smuggle in a colour that
+     would not survive being checked; this one has nowhere to hide.
+
+     color is declared before the clip and only then thrown away, so a
+     browser without background-clip on text renders solid bone instead
+     of an invisible heading. A child with its own colour, such as the
+     accent full stop after "Let's Talk", keeps it: the clip only
+     affects text painted from this element's own colour. */
+  .display-grad {
+    color: rgb(var(--c-bone));
+    background-image: linear-gradient(
+      100deg,
+      rgb(var(--c-bone)) 0%,
+      rgb(var(--c-bone)) 26%,
+      rgb(var(--c-accent)) 76%,
+      rgb(var(--c-rod)) 100%
+    );
+  }
+
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .display-grad {
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
   }
 
@@ -609,7 +661,7 @@
    page, and lifts a dark one toward the paper on the light page. Hovering
    one lifts the veil off it — quiet while you scan, true when you look. */
 .shot {
-  filter: sepia(0.1) saturate(0.92) contrast(1.02);
+  filter: sepia(var(--shot-sepia)) saturate(var(--shot-sat)) contrast(1.05);
   transition: filter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .shot-veil {
@@ -634,7 +686,7 @@
 .project-card:focus-within .shot,
 .shot-frame:hover .shot,
 .shot-bare {
-  filter: sepia(0.04) saturate(1.08) contrast(1.02);
+  filter: sepia(var(--shot-sepia-lift)) saturate(var(--shot-sat-lift)) contrast(1.02);
 }
 
 @media (prefers-reduced-motion: reduce) {
