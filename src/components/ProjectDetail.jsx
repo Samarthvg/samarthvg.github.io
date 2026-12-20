@@ -150,9 +150,9 @@ export default function ProjectDetail({ project: p, onClose }) {
 
                 <div className="mt-8 flex flex-wrap gap-2">
                   {p.github && <LinkChip href={p.github} icon={Github} label="Source" />}
-                  {p.demo && <LinkChip href={p.demo} icon={ExternalLink} label="Live demo" />}
+                  {p.site && <LinkChip href={p.site} icon={ExternalLink} label="Visit site" />}
                   {p.paper && <LinkChip href={p.paper} icon={FileText} label="Paper" />}
-                  {!p.github && !p.demo && !p.paper && (
+                  {!p.github && !p.site && !p.paper && (
                     <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
                       Links coming soon
                     </span>

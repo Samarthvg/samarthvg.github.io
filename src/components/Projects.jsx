@@ -145,7 +145,7 @@ function ProjectCard({ project: p, onSelect }) {
             footer would sit higher than its neighbours' in the same row. */}
         <div className="relative z-10 flex min-h-[38px] flex-wrap items-center gap-2">
           {p.github && <LinkChip href={p.github} icon={Github} label="Code" />}
-          {p.demo && <LinkChip href={p.demo} icon={ExternalLink} label="Demo" />}
+          {p.site && <LinkChip href={p.site} icon={ExternalLink} label="Site" />}
           {p.paper && <LinkChip href={p.paper} icon={FileText} label="Paper" />}
           <span className="ml-auto h-px flex-1 bg-line" aria-hidden="true" />
           <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-faint transition-colors duration-300 group-hover:text-accent">

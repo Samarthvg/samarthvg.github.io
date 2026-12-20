@@ -118,7 +118,7 @@ export const projects = [
     visual: 'system',
     shot: { dark: '/shots/onward-dark.webp', light: '/shots/onward-light.webp' },
     github: 'https://github.com/Samarthvg/Onward',
-    demo: '',
+    site: '',
   },
   {
     id: 'merakam',
@@ -137,8 +137,9 @@ export const projects = [
     ],
     stack: ['Fastify', 'PostgreSQL', 'Expo', 'React', 'Cloud Run', 'Zod'],
     visual: 'system',
+    shot: '/shots/merakam-dark.webp',
     github: '',
-    demo: 'https://merakam.in',
+    site: 'https://merakam.in',
   },
   {
     id: 'farmhouse',
@@ -163,7 +164,7 @@ export const projects = [
     // household's books, and the repository is private, so the source link
     // was a 404 for everyone who was not signed in as the owner.
     github: '',
-    demo: '',
+    site: '',
   },
   {
     id: 'ai-thelete',
@@ -183,7 +184,7 @@ export const projects = [
     stack: ['FastAPI', 'LangChain', 'LangGraph', 'Pinecone', 'Docker', 'GCP'],
     visual: 'chat',
     github: 'https://github.com/Samarthvg/AIthlete',
-    demo: '',
+    site: '',
   },
   {
     id: 'cmapss',
@@ -204,7 +205,7 @@ export const projects = [
     visual: 'timeseries',
     shot: { dark: '/shots/cmapss-dark.webp', light: '/shots/cmapss-light.webp' },
     github: '',
-    demo: '',
+    site: '',
     paper: 'https://arxiv.org/abs/2604.27234',
   },
   {
@@ -227,7 +228,7 @@ export const projects = [
     visual: 'vision',
     shot: { dark: '/shots/vision-dark.webp', light: '/shots/vision-light.webp' },
     github: '',
-    demo: '',
+    site: '',
   },
   {
     id: 'music',
@@ -248,7 +249,7 @@ export const projects = [
     visual: 'audio',
     shot: { dark: '/shots/music-dark.webp', light: '/shots/music-light.webp' },
     github: '',
-    demo: '',
+    site: '',
     paper: 'https://arxiv.org/abs/2412.06703',
   },
   {
@@ -276,7 +277,7 @@ export const projects = [
     // has an Alpha Vantage key hardcoded in AlphaVantageReader across eight
     // commits, so it cannot simply be flipped public.
     github: '',
-    demo: '',
+    site: '',
   },
 ]
 
