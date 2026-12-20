@@ -121,9 +121,29 @@ export const projects = [
     demo: '',
   },
   {
-    id: 'farmhouse',
+    id: 'merakam',
     tags: ['Full stack', 'Shipped'],
     index: '02',
+    name: 'Merakam',
+    kicker: 'Fastify / Expo / Cloud Run',
+    tagline: 'Book a plumber or a daily-wage crew anywhere in Himachal Pradesh.',
+    description:
+      'A labour-supply service for Himachal Pradesh, built as one monorepo: a Hindi-first Android app, an admin dashboard, and a Fastify API on Cloud Run over Postgres. Customers request work and the agency assigns it; nobody browses workers, and wages go to each worker\u2019s own bank account rather than through whoever booked them.',
+    highlights: [
+      'Hindi-first Expo app with OTP sign-in and a ten-step worker signup',
+      'Fastify and Postgres API on Cloud Run, with Zod schemas shared by app, admin and server',
+      'Workers are assigned, not browsed: a customer sees a first name only once that worker accepts',
+      'Availability answers come back as bands measured from a tehsil centre, so a count cannot single out one person',
+    ],
+    stack: ['Fastify', 'PostgreSQL', 'Expo', 'React', 'Cloud Run', 'Zod'],
+    visual: 'system',
+    github: '',
+    demo: 'https://merakam.in',
+  },
+  {
+    id: 'farmhouse',
+    tags: ['Full stack', 'Shipped'],
+    index: '03',
     name: 'Farm Ledger',
     kicker: 'Cloudflare Workers · Hindi-first',
     tagline: 'Large type, one tap at a time, so the farm books fit on a phone.',
@@ -148,7 +168,7 @@ export const projects = [
   {
     id: 'ai-thelete',
     tags: ['Machine learning'],
-    index: '03',
+    index: '04',
     name: 'AI-thelete',
     kicker: 'Retrieval-Augmented Generation',
     tagline: 'A personal gym trainer that actually cites its sources.',
@@ -168,7 +188,7 @@ export const projects = [
   {
     id: 'cmapss',
     tags: ['Machine learning', 'Research'],
-    index: '04',
+    index: '05',
     name: 'Remaining Useful Life',
     kicker: 'NASA C-MAPSS · arXiv:2604.27234',
     tagline: 'Telling a turbofan engine how long it has left.',
@@ -190,7 +210,7 @@ export const projects = [
   {
     id: 'vision',
     tags: ['Machine learning', 'Research'],
-    index: '05',
+    index: '06',
     name: 'Deepfake Detection',
     kicker: 'Pattern Recognition & Computer Vision',
     tagline: 'Catching synthetic faces in the frequency domain.',
@@ -212,7 +232,7 @@ export const projects = [
   {
     id: 'music',
     tags: ['Machine learning', 'Research'],
-    index: '06',
+    index: '07',
     name: 'Music Transcription',
     kicker: 'Source Separation · arXiv:2412.06703',
     tagline: 'Turning piano recordings back into notes.',
@@ -230,29 +250,6 @@ export const projects = [
     github: '',
     demo: '',
     paper: 'https://arxiv.org/abs/2412.06703',
-  },
-  {
-    id: 'kanbas',
-    tags: ['Full stack'],
-    index: '07',
-    name: 'Kanbas LMS',
-    kicker: 'MERN · Full Stack',
-    tagline: 'A learning platform where the access control is real.',
-    description:
-      'A learning management system on the MERN stack, with REST APIs, role-based authentication and S3-backed course assets. The quiz rules are enforced server-side per role, because access control that only exists in the UI is decoration.',
-    highlights: [
-      'RESTful API layer with role-based authentication',
-      'AWS S3 storage for course assets',
-      'Quiz functionality with conditional access enforced server-side',
-      'MongoDB data model covering courses, enrolment and submissions',
-    ],
-    stack: ['React', 'Node.js', 'Express', 'MongoDB', 'AWS S3'],
-    visual: 'system',
-    shot: { dark: '/shots/kanbas-dark.webp', light: '/shots/kanbas-light.webp' },
-    // The client. The Express and MongoDB half lives in its own repository,
-    // kanbas-node-server-app, which this one is pointed at.
-    github: 'https://github.com/Samarthvg/kanbas-react-web-app',
-    demo: '',
   },
   {
     id: 'portfolio-sim',
