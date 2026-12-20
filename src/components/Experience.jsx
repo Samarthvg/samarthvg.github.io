@@ -126,8 +126,8 @@ export default function Experience() {
                     style={{ zIndex: N - off }}
                     className={`col-start-1 row-start-1 border p-6 sm:p-8 ${
                       on
-                        ? 'cursor-grab border-line2 bg-panel active:cursor-grabbing'
-                        : 'cursor-pointer border-line2 bg-raised'
+                        ? 'cursor-grab glass active:cursor-grabbing'
+                        : 'cursor-pointer glass'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-4">

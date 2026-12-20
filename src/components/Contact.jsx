@@ -114,7 +114,7 @@ export default function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-10% 0px' }}
               transition={{ duration: 0.6, ease: EASE, delay: i * 0.07 }}
-              className="group relative flex items-center justify-between gap-4 bg-ink p-6 transition-colors duration-300 hover:bg-panel sm:p-7"
+              className="glass group relative flex items-center justify-between gap-4 border-0 p-6 transition-colors duration-300 sm:p-7"
             >
               <span>
                 <span className="flex items-center gap-2.5">

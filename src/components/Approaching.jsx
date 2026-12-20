@@ -45,7 +45,7 @@ const RUMBLE = [
 export default function Approaching() {
   return (
     <div className="w-full max-w-[250px]">
-      <div className="relative ml-[12%] w-fit max-w-[88%] border border-line bg-ink px-3 py-2">
+      <div className="glass relative ml-[12%] w-fit max-w-[88%] px-3 py-2">
         <p className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-muted">
           Oh? You&apos;re approaching me?
         </p>

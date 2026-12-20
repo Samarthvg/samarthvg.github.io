@@ -108,7 +108,7 @@ export default function Projects() {
 // visitor actually performs.
 function ProjectCard({ project: p, onSelect }) {
   return (
-    <article className="project-card group relative flex w-full flex-col border border-line bg-panel transition-colors duration-300 hover:border-line2">
+    <article className="project-card glass group relative flex w-full flex-col transition-colors duration-300 hover:border-line2">
       <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3">
         <div className="flex min-w-0 items-center gap-3">
           <span className="font-mono text-[10px] text-accent">{p.index}</span>

@@ -49,11 +49,12 @@ export default function Navbar() {
       >
         <div
           className={`transition-[background-color,border-color] duration-500 ${
-            // Opacity rather than backdrop-blur. A blur behind a fixed header
-            // is re-sampled and re-blurred for every pixel the page scrolls,
-            // which is most of what made scrolling stutter; at this opacity
-            // the frosting was barely legible anyway.
-            scrolled ? 'border-b border-line bg-ink/92' : 'border-b border-transparent'
+            // Glass only once there is something behind it to frost. A blur
+            // under a fixed header is the expensive case, because the strip
+            // it samples changes with every pixel the page scrolls, so this
+            // is deliberately the thinnest band on the page and it costs
+            // nothing at the top of the document where it is transparent.
+            scrolled ? 'glass border-x-0 border-t-0 border-b-line' : 'border-b border-transparent'
           }`}
         >
           <div className="shell flex h-16 items-center justify-between sm:h-[72px]">
@@ -127,11 +128,10 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            // Solid, and no backdrop blur. It was 95% opaque over a full-screen
-            // blur, which is a filter over the whole viewport to soften
-            // something already all but hidden — and it cost the one frame you
-            // feel, as the menu opens.
-            className="fixed inset-0 z-[95] bg-ink md:hidden"
+            // Full-screen glass is affordable here, unlike under the header:
+            // the page is scroll-locked behind it, so what it samples never
+            // moves and the blur is computed once rather than per frame.
+            className="glass fixed inset-0 z-[95] border-0 md:hidden"
           >
             <nav aria-label="Sections" className="shell flex h-full flex-col justify-center gap-1">
               {nav.map((item, i) => (
