@@ -196,19 +196,24 @@
   }
 
   [data-theme='light'] {
-    --c-ink: 237 233 225;
-    --c-panel: 228 223 214;
-    --c-raised: 217 212 202;
+    /* Aged paper, not white. How far down this ground can go is set by the
+       accent, not by taste: the gold has to clear 4.5:1 on --c-raised, the
+       darkest surface it ever sits on, and every step the paper takes down
+       drags the gold down with it. A stop lower than this needs a gold
+       around rgb(84 67 32), which has stopped being gold. */
+    --c-ink: 228 219 203;
+    --c-panel: 218 208 190;
+    --c-raised: 207 196 177;
     --c-bone: 28 24 20;
-    --c-muted: 82 72 60;
-    --c-faint: 98 88 75;
-    --c-accent: 126 90 26;
-    --c-accent2: 112 76 44;
-    --c-rod: 102 74 24;
-    --c-gem: 146 48 34;
+    --c-muted: 78 68 55;
+    --c-faint: 91 80 67;
+    --c-accent: 105 75 16;
+    --c-accent2: 104 68 38;
+    --c-rod: 96 68 20;
+    --c-gem: 140 44 30;
     --c-line: rgb(var(--c-bone) / 0.15);
     --c-line2: rgb(var(--c-bone) / 0.3);
-    --c-grain: 0.024;
+    --c-grain: 0.028;
 
     /* Paper is the brighter ground, so a screenshot has to be lifted into
        it rather than held down. Less sepia than the dark theme: the veil is
@@ -221,8 +226,8 @@
     /* On paper the panel sits darker than the page, so reusing it would
        make every pane a grey patch. Glass on a light ground has to go the
        other way and lift toward white, the way the staff's halo does. */
-    --glass-tint: 255 251 243;
-    --glass-a: 0.46;
+    --glass-tint: 255 250 238;
+    --glass-a: 0.44;
     --glass-a-flat: 0.56;
     --glass-edge: 0.2;
     --glass-lip: 0.65;
